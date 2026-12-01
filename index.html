@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SALON LUMIÈRE｜プライベート美容室・サロン制作デモ</title>
+  <meta property="og:title" content="SALON LUMIÈRE｜美容室・プライベートサロン向けWebサイト制作サンプル" />
+  <meta property="og:description" content="Instagram予約と連携した、高級感と使いやすさを両立したサロン向け1ページWebサイトサンプルです。" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+JP:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #191614;
+      --bg-dark-card: #231f1c;
+      --bg-base: #faf8f5;
+      --bg-surface: #ffffff;
+      --bg-warm: #f2ece3;
+      --ink-main: #221e1b;
+      --ink-muted: #6b635b;
+      --gold: #c6a16e;
+      --gold-light: #e5cba3;
+      --accent: #6e523b;
+      --border: rgba(34, 30, 27, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+      font-family: "Noto Sans JP", sans-serif;
+      background-color: var(--bg-base);
+      color: var(--ink-main);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 58px;
+    }
+
+    .en { font-family: "Cormorant Garamond", serif; letter-spacing: 0.18em; }
+    .container { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    .demo-banner {
+      background: #110f0d;
+      color: var(--gold-light);
+      font-size: 10px;
+      text-align: center;
+      padding: 6px 10px;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid rgba(198, 161, 110, 0.25);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(25, 22, 20, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(198, 161, 110, 0.2);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-main {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+    }
+
+    .brand-sub {
+      font-size: 8.5px;
+      color: var(--gold);
+      letter-spacing: 0.16em;
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 18px; }
+    nav { display: flex; gap: 22px; }
+    nav a {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--gold-light); }
+
+    .nav-cta {
+      background: linear-gradient(135deg, #c6a16e, #9e7846);
+      color: #191614;
+      text-decoration: none;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 3px;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ラグジュアリー・ダークヒーロー */
+    .hero {
+      background: radial-gradient(circle at 80% 20%, #2d2520 0%, var(--bg-dark) 68%);
+      color: #fff;
+      padding: 52px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      color: var(--gold-light);
+      letter-spacing: 0.2em;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .hero-label::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-family: "Noto Serif JP", serif;
+      font-size: clamp(20px, 3.6vw, 36px);
+      font-weight: 400;
+      line-height: 1.52;
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+
+    .hero p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.74);
+      margin-bottom: 24px;
+      font-weight: 300;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: all 0.25s ease;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4b17f, #a67f4c);
+      color: #191614;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(198, 161, 110, 0.28);
+    }
+
+    .btn-gold:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    .btn-ghost {
+      border: 1px solid rgba(229, 203, 163, 0.45);
+      color: #fff;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .btn-ghost:hover { border-color: var(--gold-light); background: rgba(255, 255, 255, 0.09); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .hero-visual { position: relative; }
+
+    .hero-img-frame {
+      position: relative;
+      padding: 8px;
+      border: 1px solid rgba(198, 161, 110, 0.35);
+      border-radius: 6px;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: -16px;
+      left: 16px;
+      right: 16px;
+      max-width: 340px;
+      background: rgba(25, 22, 20, 0.94);
+      border: 1px solid rgba(198, 161, 110, 0.4);
+      padding: 10px 14px;
+      border-radius: 4px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .hero-badge strong {
+      display: block;
+      color: var(--gold-light);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    section { padding: 72px 0; }
+
+    .section-head { text-align: center; margin-bottom: 36px; }
+    .section-head .en {
+      display: block;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .section-head h2 {
+      font-family: "Noto Serif JP", serif;
+      font-size: clamp(19px, 3vw, 26px);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+    }
+    .section-head .line {
+      width: 36px;
+      height: 1.5px;
+      background: var(--gold);
+      margin: 12px auto 0;
+    }
+
+    .concept-band {
+      background: var(--bg-warm);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 24px 20px;
+      box-shadow: 0 6px 20px rgba(34, 30, 27, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .card-num {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      margin-bottom: 6px;
+    }
+
+    .card h3 {
+      font-family: "Noto Serif JP", serif;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .card p { font-size: 12.5px; color: var(--ink-muted); }
+
+    /* スタイル・空間ギャラリー */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      box-shadow: 0 8px 22px rgba(34, 30, 27, 0.1);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img { transform: scale(1.04); }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 24px 12px 10px;
+      background: linear-gradient(to top, rgba(25, 22, 20, 0.85), transparent);
+      color: #fff;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+
+    .menu-band {
+      background: var(--bg-warm);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 28px 24px;
+      box-shadow: 0 8px 26px rgba(34, 30, 27, 0.05);
+    }
+
+    .menu-badge {
+      display: inline-block;
+      background: #f5ede1;
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .menu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-row:last-of-type { border-bottom: none; }
+
+    .menu-title {
+      font-family: "Noto Serif JP", serif;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .menu-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .menu-price {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 18px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .menu-footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-note { font-size: 11px; color: var(--ink-muted); }
+
+    .access-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 22px 20px;
+      box-shadow: 0 6px 20px rgba(34, 30, 27, 0.04);
+    }
+
+    .info-card h3 {
+      font-family: "Noto Serif JP", serif;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    dl { font-size: 12.5px; }
+    dt { font-weight: 600; color: var(--accent); margin-top: 9px; font-size: 11.5px; }
+    dt:first-child { margin-top: 0; }
+    dd { color: var(--ink-main); }
+
+    .map-frame {
+      width: 100%;
+      height: 210px;
+      border: 0;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .btn-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 15px;
+      font-size: 12px;
+      border-radius: 3px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer {
+      background: var(--bg-dark);
+      color: rgba(255, 255, 255, 0.78);
+      padding: 36px 0;
+      font-size: 11.5px;
+      border-top: 1px solid rgba(198, 161, 110, 0.25);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: #fff;
+    }
+
+    footer a { color: var(--gold-light); text-decoration: none; }
+
+    /* スマホ追従予約バー */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: rgba(25, 22, 20, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(198, 161, 110, 0.35);
+      padding: 8px 14px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .sticky-bar a {
+      flex: 1;
+      max-width: 240px;
+      text-align: center;
+      padding: 9px 10px;
+      border-radius: 3px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+
+    .sticky-ig {
+      background: linear-gradient(135deg, #d4b17f, #a67f4c);
+      color: #191614;
+    }
+
+    .sticky-menu {
+      border: 1px solid rgba(229, 203, 163, 0.5);
+      color: #fff;
+    }
+
+    /* スクロール出現アニメーション */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .container { padding: 0 16px; }
+      .hero-grid, .access-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero { padding: 30px 0 54px; }
+      .hero h1 { font-size: 19px; line-height: 1.48; }
+      .hero p { font-size: 12px; line-height: 1.65; margin-bottom: 18px; }
+      .hero-img { height: 230px; }
+      .gallery-grid { grid-template-columns: 1fr; gap: 12px; }
+      .gallery-item { aspect-ratio: 16 / 10; }
+      nav, .brand-sub { display: none; }
+      section { padding: 48px 0; }
+      .section-head { margin-bottom: 26px; }
+      .section-head h2 { font-size: 18px; }
+      .menu-wrap { padding: 18px 15px; }
+      .menu-row { flex-direction: column; gap: 3px; padding: 12px 0; }
+      .menu-title { font-size: 13.5px; }
+      .menu-sub { font-size: 11px; }
+      .menu-price { font-size: 15.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    ※美容室・ネイル・エステサロン向け制作デモ（貴サロンの写真・メニュー・予約導線に差し替えて納品）
+  </div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-main">SALON LUMIÈRE</span>
+        <span class="brand-sub">PRIVATE SALON</span>
+      </a>
+      <div class="nav-right">
+        <nav>
+          <a href="#concept">CONCEPT</a>
+          <a href="#gallery">STYLE &amp; SPACE</a>
+          <a href="#menu">MENU</a>
+          <a href="#access">ACCESS</a>
+        </nav>
+        <a href="#access" class="nav-cta">Instagram予約</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-label en">PRIVATE BEAUTY SALON</span>
+        <h1>あなた本来の美しさを引き出す、<br>静かで上質なプライベート空間。</h1>
+        <p>
+          周りを気にせず過ごせる完全予約制のプライベートサロン。丁寧なカウンセリングと一人ひとりの髪質・お悩みに寄り添う施術で、日常が少し特別になるサロン時間をお届けします。
+        </p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-gold">施術メニュー・料金を見る</a>
+          <a href="#access" class="btn btn-ghost">Instagramで空き状況を見る</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-img-frame">
+          <img class="hero-img" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80" alt="サロン空間イメージ" />
+        </div>
+        <div class="hero-badge">
+          <strong>完全予約制・マンツーマン施術</strong>
+          <span>大人女性のためのプライベートサロン｜駐車場完備</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="concept" class="concept-band">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="en">CONCEPT</span>
+        <h2>選ばれる3つの理由</h2>
+        <div class="line"></div>
+      </div>
+      <div class="grid-3">
+        <div class="card reveal">
+          <div class="card-num">01 / ONE-ON-ONE</div>
+          <h3>最初から最後まで丁寧なマンツーマン対応</h3>
+          <p>大型店が苦手な方も安心してお過ごしいただけるよう、カウンセリングからお仕上げまで責任を持って担当いたします。</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-num">02 / TAILORED DESIGN</div>
+          <h3>骨格・髪質に合わせたオーダーメイド提案</h3>
+          <p>ご自宅での再現性まで計算し、お一人おひとりのライフスタイルや雰囲気に自然に馴染むデザインをご提案します。</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-num">03 / DAMAGE CARE</div>
+          <h3>5年後も美しい髪・素肌を守る厳選ケア</h3>
+          <p>施術による負担を最小限に抑える厳選商材を使用し、回数を重ねるごとにツヤとまとまりが増すケアを大切にしています。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="en">STYLE &amp; SPACE</span>
+        <h2>施術イメージ・店内空間</h2>
+        <div class="line"></div>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="スタイルイメージ1" />
+          <div class="gallery-caption">01. 自然なツヤと透明感を引き出すカラーデザイン</div>
+        </div>
+        <div class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=80" alt="店内空間イメージ2" />
+          <div class="gallery-caption">02. ゆったりとくつろげる落ち着いたプライベート空間</div>
+        </div>
+        <div class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80" alt="ケア・ヘッドスパイメージ3" />
+          <div class="gallery-caption">03. 芯から整える集中トリートメント＆ヘッドスパ</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="menu-band">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="en">MENU &amp; PRICE</span>
+        <h2>施術メニュー（サンプル）</h2>
+        <div class="line"></div>
+      </div>
+      <div class="menu-wrap reveal">
+        <div class="menu-row">
+          <div>
+            <div class="menu-title">似合わせカット＋高保湿トリートメント<span class="menu-badge">人気No.1</span></div>
+            <div class="menu-sub">丁寧な骨格診断カウンセリング・シャンプー・ブロー込み（約90分）</div>
+          </div>
+          <div class="menu-price">¥6,600</div>
+        </div>
+        <div class="menu-row">
+          <div>
+            <div class="menu-title">カット＋透明感カラー＋髪質改善ケア</div>
+            <div class="menu-sub">ダメージを抑えながら上品なツヤと手触りを叶えるトータルコース（約150分）</div>
+          </div>
+          <div class="menu-price">¥12,100</div>
+        </div>
+        <div class="menu-row">
+          <div>
+            <div class="menu-title">極上アロマヘッドスパ＋集中補修トリートメント</div>
+            <div class="menu-sub">頭皮のコリをじっくりほぐし、根元からふんわり整える癒やしメニュー（約60分）</div>
+          </div>
+          <div class="menu-price">¥5,500</div>
+        </div>
+        <div class="menu-row">
+          <div>
+            <div class="menu-title">初回限定・お試しカウンセリングコース</div>
+            <div class="menu-sub">初めての方におすすめの特別プラン（Instagram DM・LINE予約限定）</div>
+          </div>
+          <div class="menu-price">¥5,900</div>
+        </div>
+
+        <div class="menu-footer">
+          <span class="menu-note">※貴サロンの実際のメニュー名・所要時間・料金・Instagram投稿写真にすべて差し替え可能です。</span>
+          <a href="#access" class="btn btn-primary btn-sm">InstagramのDMで予約する</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="access">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="en">SALON INFO &amp; ACCESS</span>
+        <h2>サロン情報・アクセス</h2>
+        <div class="line"></div>
+      </div>
+      <div class="access-grid">
+        <div class="info-card reveal">
+          <h3>サロン概要</h3>
+          <dl>
+            <dt>サロン名</dt>
+            <dd>SALON LUMIÈRE（貴サロン名が入ります）</dd>
+            <dt>住所</dt>
+            <dd>○○県○○市○○1-2-3（専用駐車場あり）</dd>
+            <dt>営業時間</dt>
+            <dd>10:00〜19:00（不定休／最新空き状況はInstagramにてご案内）</dd>
+            <dt>ご予約方法</dt>
+            <dd>公式InstagramのDM・プロフィールリンクより24時間受付</dd>
+          </dl>
+        </div>
+
+        <div class="info-card reveal">
+          <h3>アクセスマップ</h3>
